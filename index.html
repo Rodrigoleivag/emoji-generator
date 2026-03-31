@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emoji Mood Generator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f0f0f0;
+        }
+        .container {
+            text-align: center;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .emoji {
+            font-size: 100px;
+        }
+        h1 {
+            margin-bottom: 20px;
+        }
+        p {
+            font-size: 18px;
+            color: #555;
+        }
+        .button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            font-size: 16px;
+            color: #fff;
+            background-color: #007BFF;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .button:hover {            background-color: #0056b3;
+        }
+        .button:active {
+            background-color: #004085;
+        }
+        .hidden {
+            display: none;
+        }
+        .error {
+            color: red;
+            font-size: 16px;
+            margin-top: 20px;
+        }
+        .success {
+            color: green;
+            font-size: 16px;
+            margin-top: 20px;
+        }
+        .loading {
+            font-size: 16px;
+            color: #007BFF;
+            margin-top: 20px;
+        }
+        .input-section {
+            margin: 20px 0;
+        }
+        .mood-input {
+            width: 100%;
+            max-width: 300px;
+            padding: 10px;
+            font-size: 16px;
+            border: 2px solid #007BFF;
+            border-radius: 5px;
+            box-sizing: border-box;
+            margin-bottom: 10px;
+        }
+        .mood-input:focus {
+            outline: none;
+            border-color: #0056b3;
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Emoji Mood Generator</h1>
+        <div class="emoji" id="emoji">😊</div>
+        <p id="message">Presiona el botón para generar un emoji</p>
+        
+        <div class="input-section">
+            <input type="text" id="moodInput" class="mood-input" placeholder="Ej: feliz, triste, enojado..." />
+            <button class="button" onclick="displayEmojiByMood()">Generar por Mood</button>
+        </div>
+        
+        <button class="button" onclick="displayEmoji()">Generar Emoji Aleatorio</button>
+    </div>
+
+    <script>
+        const moodEmojis = {
+            'feliz': '😀',
+            'happy': '😀',
+            'alegre': '😀',
+            'risa': '😂',
+            'funny': '😂',
+            'divertido': '😂',
+            'amor': '😍',
+            'love': '😍',
+            'enamorado': '😍',
+            'genial': '😎',
+            'cool': '😎',
+            'awesome': '😎',
+            'triste': '😭',
+            'sad': '😭',
+            'llorar': '😭',
+            'enojado': '😡',
+            'angry': '😡',
+            'furio': '😡',
+            'pensativo': '🤔',
+            'thinking': '🤔',
+            'confundido': '🤔',
+            'aburrido': '😴',
+            'tired': '😴',
+            'sueño': '😴',
+            'sorprendido': '🤩',
+            'amazed': '🤩',
+            'impresionado': '🤩'
+        };
+
+        function generateEmoji() {
+            const emojis = ['😀', '😂', '😍', '😎', '😭', '😡', '🤔', '🙄', '😴', '🤩'];
+            const randomIndex = Math.floor(Math.random() * emojis.length);
+            return emojis[randomIndex];
+        }
+
+        function getEmojiByMood(mood) {
+            const lowerMood = mood.trim().toLowerCase();
+            return moodEmojis[lowerMood] || null;
+        }
+
+        function displayEmoji() {
+            const emojiElement = document.getElementById('emoji');
+            const messageElement = document.getElementById('message');
+            emojiElement.textContent = generateEmoji();
+            messageElement.textContent = "¡Aquí tienes tu emoji aleatorio!";
+        }
+
+        function displayEmojiByMood() {
+            const moodInput = document.getElementById('moodInput');
+            const mood = moodInput.value;
+            const emojiElement = document.getElementById('emoji');
+            const messageElement = document.getElementById('message');
+
+            if (!mood) {
+                messageElement.textContent = "Por favor, ingresa un mood";
+                return;
+            }
+
+            const emoji = getEmojiByMood(mood);
+            if (emoji) {
+                emojiElement.textContent = emoji;
+                messageElement.textContent = `¡Un emoji para tu mood: ${mood}!`;
+            } else {
+                messageElement.textContent = `No encontré emoji para "${mood}". Intenta con: feliz, triste, enojado, amor, etc.`;
+            }
+        }
+
+        // Permitir envío con Enter
+        document.addEventListener('DOMContentLoaded', function() {
+            const moodInput = document.getElementById('moodInput');
+            moodInput.addEventListener('keypress', function(event) {
+                if (event.key === 'Enter') {
+                    displayEmojiByMood();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
